@@ -12,13 +12,13 @@ and hyphens. Use a StorageClass that supports ReadWriteOnce volumes and fsGroup.
 From the repo root, install one broker:
 
 ```sh
-helm install vayumq ./deploy/helm/vayumq -n streaming --create-namespace
+helm install vayumq ./vayumq -n streaming --create-namespace
 ```
 
 Or start a new three-node cluster on empty volumes:
 
 ```sh
-helm install vayumq ./deploy/helm/vayumq -n streaming --create-namespace --set replicas=3
+helm install vayumq ./vayumq -n streaming --create-namespace --set replicas=3
 ```
 
 Bootstrap clients inside the cluster at `vayumq.streaming.svc.cluster.local:9092`.
@@ -84,7 +84,7 @@ Keep the release name, namespace and cluster DNS stable. Preserve each pod's PVC
 For example, use your install values file with the new image tag:
 
 ```sh
-helm upgrade vayumq ./deploy/helm/vayumq -n streaming -f values-production.yaml --set-string image.tag=v0.3.0 --wait
+helm upgrade vayumq ./vayumq -n streaming -f values-production.yaml --set-string image.tag=v0.3.0 --wait
 ```
 
 The OrderedReady StatefulSet rolls from the highest ordinal down, one pod at a time.

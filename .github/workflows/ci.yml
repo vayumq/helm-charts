@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+permissions: {}
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - run: helm lint vayumq
+      - run: helm template t vayumq > /dev/null
+      - run: helm template t vayumq --set replicas=3 > /dev/null
+      - run: helm template t vayumq --set admin.enabled=true --set admin.insecureNoAuth=true --set metrics.serviceMonitor.enabled=true > /dev/null
