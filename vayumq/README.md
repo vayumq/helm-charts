@@ -84,7 +84,7 @@ Keep the release name, namespace and cluster DNS stable. Preserve each pod's PVC
 For example, use your install values file with the new image tag:
 
 ```sh
-helm upgrade vayumq ./vayumq -n streaming -f values-production.yaml --set-string image.tag=v0.3.0 --wait
+helm upgrade vayumq ./vayumq -n streaming -f values-production.yaml --set-string image.tag=v0.9.2 --wait
 ```
 
 The OrderedReady StatefulSet rolls from the highest ordinal down, one pod at a time.
